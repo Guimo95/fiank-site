@@ -2,79 +2,240 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiank | Agência de tecnologia em Mogi das Cruzes</title>
-<meta name="description" content="Fiank. Estratégia com tecnologia. Agência de tecnologia para pequenas e médias empresas de Mogi das Cruzes e do Alto Tietê.">
-<meta name="theme-color" content="#FBF8F4">
-<link rel="canonical" href="https://fiank.com.br/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Fiank">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiank | Agência de Tecnologia em Mogi das Cruzes</title>
+<meta name="description" content="Agência de tecnologia para pequenas e médias empresas de Mogi das Cruzes e do Alto Tietê. Sites, sistemas, automação, painéis e marketing.">
 <meta property="og:title" content="Fiank. Estratégia com tecnologia.">
-<meta property="og:description" content="Agência de tecnologia para pequenas e médias empresas de Mogi das Cruzes e do Alto Tietê.">
+<meta property="og:description" content="Agência de tecnologia para pequenas e médias empresas de Mogi das Cruzes e do Alto Tietê. Sites, sistemas, automação, painéis e marketing.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1A1918">
+<link rel="canonical" href="https://fiank.com.br/">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://fiank.com.br/">
-<meta property="og:image" content="https://fiank.com.br/apple-touch-icon.png">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://fiank.com.br/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tabuleiro de xadrez visto de cima com o logo da Fiank.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fiank. Estratégia com tecnologia.">
+<meta name="twitter:image" content="https://fiank.com.br/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Plus Jakarta Sans";src:url(fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
-:root{--grafite:#2B2927;--coral:#FF6F59;--coral-texto:#B53A25;--creme:#FBF8F4;--areia:#F1EAE2;--cinza:#6A625B;--pad:clamp(20px,5vw,80px)}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:Inter,system-ui,sans-serif;background:var(--creme);color:var(--grafite);font-size:18px;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-ligatures:none}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--grafite);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px}.skip:focus{left:var(--pad);top:8px;background:var(--grafite);color:var(--creme);padding:8px 16px;z-index:9}
-header,main>section,footer{padding-inline:var(--pad)}
-header{padding-block:28px}
-.logo{display:block;width:104px;height:auto}
-.hero{padding-block:clamp(32px,8vw,104px) clamp(48px,8vw,96px);max-width:1200px}
-h1,h2,.wa,li a span:first-child{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
-h1{font-weight:800;font-size:clamp(2.6rem,9.5vw,6.5rem);line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-h1 span{display:block}
-.hero p{margin-top:clamp(24px,4vw,40px);max-width:36em;font-size:clamp(1.05rem,2.2vw,1.3rem);text-wrap:pretty}
-.hero p+p{margin-top:16px;font-weight:500}
-.contato{background:var(--grafite);color:var(--creme);padding-block:clamp(40px,7vw,88px);border-radius:32px 32px 0 0}
-h2{font-weight:700;font-size:1rem;letter-spacing:0;color:#DDD3C8;margin-bottom:24px}
-ul{list-style:none;padding:0;max-width:1200px}
-li{border-top:1px solid #4a4642}
-li:last-child{border-bottom:1px solid #4a4642}
-li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:20px 0;text-decoration:none;min-height:48px}
-li a span:first-child{font-weight:700;font-size:clamp(1.1rem,3.4vw,2rem);letter-spacing:-.01em;overflow-wrap:anywhere}
-li a span:last-child{color:#DDD3C8;font-size:clamp(1.15rem,2.4vw,1.5rem);overflow-wrap:anywhere}
-li a:hover span:first-child{text-decoration:underline;text-underline-offset:6px}
-.contato :focus-visible{outline-color:var(--creme)}
-.wa{display:inline-block;margin-top:32px;background:var(--coral);color:var(--grafite);font-weight:700;padding:16px 28px;border-radius:16px;text-decoration:none;min-height:48px}
-.wa:hover{background:#ff8473}
-.local{margin-top:32px;color:#DDD3C8;font-size:1rem}
-footer{background:var(--grafite);color:#DDD3C8;padding-block:0 32px;font-size:.875rem}
-@media (prefers-reduced-motion:no-preference){li a span:first-child,.wa{transition:color .15s,background-color .15s}}
-@media (max-width:520px){li a{flex-direction:column;gap:0;padding:16px 0}body{font-size:17px}.contato{border-radius:24px 24px 0 0}}
-</style>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="secoes.css">
+<link rel="stylesheet" href="caixas.css">
+<noscript><style>.cena{display:none}.estatico{display:block}</style></noscript>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.min.js","animejs":"./vendor/anime.min.js"}}
+</script>
 </head>
-<body>
-<a class="skip" href="#contato">Ir para os contatos</a>
-<header><svg class="logo" viewBox="0 10 100 31" role="img" aria-label="Fiank"><path fill="#2B2927" d="M2.508 39.504L2.508 11.194L21.888 11.194L21.888 16.324L8.398 16.324L8.398 23.506L19.988 23.506L19.988 28.636L8.398 28.636L8.398 39.504ZM40.686 39.96Q38.444 39.96 36.81 39.238Q35.176 38.516 34.302 37.167Q33.428 35.818 33.428 33.956Q33.428 32.208 34.226 30.859Q35.024 29.51 36.677 28.598Q38.33 27.686 40.8 27.306L47.146 26.28L47.146 30.46L41.826 31.41Q40.61 31.638 39.964 32.189Q39.318 32.74 39.318 33.766Q39.318 34.716 40.04 35.248Q40.762 35.78 41.826 35.78Q43.232 35.78 44.296 35.172Q45.36 34.564 45.949 33.519Q46.538 32.474 46.538 31.22L46.538 25.824Q46.538 24.646 45.607 23.848Q44.676 23.05 43.08 23.05Q41.56 23.05 40.401 23.886Q39.242 24.722 38.71 26.09L34.15 23.924Q34.758 22.176 36.088 20.922Q37.418 19.668 39.28 18.984Q41.142 18.3 43.346 18.3Q45.968 18.3 47.982 19.25Q49.996 20.2 51.117 21.891Q52.238 23.582 52.238 25.824L52.238 39.504L46.918 39.504L46.918 36.16L48.21 35.932Q47.298 37.3 46.196 38.193Q45.094 39.086 43.726 39.523Q42.358 39.96 40.686 39.96ZM56.418 39.504L56.418 18.756L61.738 18.756L61.738 22.86L61.434 21.948Q62.156 20.086 63.771 19.193Q65.386 18.3 67.552 18.3Q69.908 18.3 71.675 19.288Q73.442 20.276 74.43 22.043Q75.418 23.81 75.418 26.166L75.418 39.504L69.718 39.504L69.718 27.382Q69.718 26.166 69.243 25.292Q68.768 24.418 67.913 23.924Q67.058 23.43 65.918 23.43Q64.816 23.43 63.942 23.924Q63.068 24.418 62.593 25.292Q62.118 26.166 62.118 27.382L62.118 39.504ZM79.166 39.504L79.166 10.738L84.866 10.738L84.866 29.168L82.738 28.484L91.896 18.756L98.926 18.756L91.402 27.116L98.888 39.504L92.428 39.504L86.158 28.978L89.464 28.142L83.118 35.058L84.866 31.752L84.866 39.504Z"/><path fill="#2B2927" d="M24.393 39.504L24.393 18.756L30.093 18.756L30.093 39.504Z"/><path fill="#B53A25" d="M24.393 16.894L24.393 11.194L30.093 11.194L30.093 16.894Z"/></svg></header>
+<body id="topo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="avatar" viewBox="0 0 640 640"><path transform="matrix(1 0 0 1 0 0)" d="M640 320C640 434.325 579.008 539.966 480 597.128C380.992 654.291 259.008 654.291 160 597.128C60.992 539.966 0 434.325 0 320C0 205.675 60.992 100.034 160 42.872C259.008 -14.291 380.992 -14.291 480 42.872C579.008 100.034 640 205.675 640 320" fill="#2B2927"/><path transform="matrix(1 0 0 1 112.493 116.771)" d="M29.59 327.672L29.59 78.847L104.91 78.847L104.91 113.817L69.94 113.817L69.94 292.702L104.91 292.702L104.91 327.672Z" fill="#FF6F59"/><path transform="matrix(1 0 0 1 233.651 116.771)" d="M17.754 279.252L17.754 78.847L154.944 78.847L154.944 115.162L59.449 115.162L59.449 166.003L141.494 166.003L141.494 202.318L59.449 202.318L59.449 279.252Z" fill="#FBF8F4"/><path transform="matrix(1 0 0 1 406.726 116.771)" d="M15.871 327.672L15.871 292.702L50.841 292.702L50.841 113.817L15.871 113.817L15.871 78.847L91.191 78.847L91.191 327.672Z" fill="#FF6F59"/></symbol></svg>
+
+<header class="barra" data-fase="cena">
+  <a class="barra-logo" href="#topo" aria-label="Fiank, início"><svg aria-hidden="true" focusable="false"><use href="#avatar" width="100%" height="100%"/></svg></a>
+  <nav class="barra-acoes" aria-label="Atalhos">
+    <a class="barra-pular" href="#fim-estatico">Pular animação</a>
+    <a class="barra-voltar" href="#topo">Voltar ao início</a>
+    <a class="botao-wa" href="https://wa.me/5511927511754?text=Oi%2C%20vim%20pelo%20site%20da%20Fiank%20e%20quero%20conversar%20sobre%20a%20minha%20empresa." aria-label="Falar com a Fiank no WhatsApp">WhatsApp</a>
+  </nav>
+</header>
+
 <main>
-<section class="hero">
-<h1>Fiank. <span>Estratégia com tecnologia.</span></h1>
-<p>A Fiank é uma agência de tecnologia para pequenas e médias empresas, com foco em Mogi das Cruzes e no Alto Tietê. A&nbsp;gente começa entendendo o seu negócio e só depois escolhe a ferramenta.</p>
-<p>Sites, sistemas e aplicativos, automação e IA, dados e painéis, marketing.</p>
+<section id="cena" class="cena" aria-labelledby="cena-titulo">
+  <div id="gatilho" class="gatilho" aria-hidden="true"></div>
+  <span id="fim-cena" class="ancora" aria-hidden="true"></span>
+  <div class="palco">
+    <h1 id="cena-titulo" class="so-leitor">Fiank, Agência de Tecnologia</h1>
+    <p class="so-leitor">Animação decorativa: as brancas jogam e4, o bispo preto de f8 vai para g7, olha a diagonal longa até a1 e a câmera sobe até o logo da Fiank.</p>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="vinheta" aria-hidden="true"></div>
+    <div class="marca" aria-hidden="true">
+      <svg class="logo" viewBox="0 10 100 31" focusable="false">
+        <g class="letras" fill="#FBF8F4">
+          <path class="letra" d="M2.508 39.504L2.508 11.194L21.888 11.194L21.888 16.324L8.398 16.324L8.398 23.506L19.988 23.506L19.988 28.636L8.398 28.636L8.398 39.504Z"/>
+          <path class="letra" d="M24.393 39.504L24.393 18.756L30.093 18.756L30.093 39.504Z"/>
+          <path class="letra" d="M40.686 39.96Q38.444 39.96 36.81 39.238Q35.176 38.516 34.302 37.167Q33.428 35.818 33.428 33.956Q33.428 32.208 34.226 30.859Q35.024 29.51 36.677 28.598Q38.33 27.686 40.8 27.306L47.146 26.28L47.146 30.46L41.826 31.41Q40.61 31.638 39.964 32.189Q39.318 32.74 39.318 33.766Q39.318 34.716 40.04 35.248Q40.762 35.78 41.826 35.78Q43.232 35.78 44.296 35.172Q45.36 34.564 45.949 33.519Q46.538 32.474 46.538 31.22L46.538 25.824Q46.538 24.646 45.607 23.848Q44.676 23.05 43.08 23.05Q41.56 23.05 40.401 23.886Q39.242 24.722 38.71 26.09L34.15 23.924Q34.758 22.176 36.088 20.922Q37.418 19.668 39.28 18.984Q41.142 18.3 43.346 18.3Q45.968 18.3 47.982 19.25Q49.996 20.2 51.117 21.891Q52.238 23.582 52.238 25.824L52.238 39.504L46.918 39.504L46.918 36.16L48.21 35.932Q47.298 37.3 46.196 38.193Q45.094 39.086 43.726 39.523Q42.358 39.96 40.686 39.96Z"/>
+          <path class="letra" d="M56.418 39.504L56.418 18.756L61.738 18.756L61.738 22.86L61.434 21.948Q62.156 20.086 63.771 19.193Q65.386 18.3 67.552 18.3Q69.908 18.3 71.675 19.288Q73.442 20.276 74.43 22.043Q75.418 23.81 75.418 26.166L75.418 39.504L69.718 39.504L69.718 27.382Q69.718 26.166 69.243 25.292Q68.768 24.418 67.913 23.924Q67.058 23.43 65.918 23.43Q64.816 23.43 63.942 23.924Q63.068 24.418 62.593 25.292Q62.118 26.166 62.118 27.382L62.118 39.504Z"/>
+          <path class="letra" d="M79.166 39.504L79.166 10.738L84.866 10.738L84.866 29.168L82.738 28.484L91.896 18.756L98.926 18.756L91.402 27.116L98.888 39.504L92.428 39.504L86.158 28.978L89.464 28.142L83.118 35.058L84.866 31.752L84.866 39.504Z"/>
+        </g>
+        <rect id="ponto" x="24.393" y="11.194" width="5.7" height="5.7" fill="#FF6F59"/>
+      </svg>
+      <p class="sub">Agência de Tecnologia</p>
+    </div>
+    <div class="abertura" id="frase"><svg class="logo-a" viewBox="0 10 100 31" focusable="false" aria-hidden="true"><g fill="#FBF8F4"><path d="M2.508 39.504L2.508 11.194L21.888 11.194L21.888 16.324L8.398 16.324L8.398 23.506L19.988 23.506L19.988 28.636L8.398 28.636L8.398 39.504Z"/><path d="M24.393 39.504L24.393 18.756L30.093 18.756L30.093 39.504Z"/><path d="M40.686 39.96Q38.444 39.96 36.81 39.238Q35.176 38.516 34.302 37.167Q33.428 35.818 33.428 33.956Q33.428 32.208 34.226 30.859Q35.024 29.51 36.677 28.598Q38.33 27.686 40.8 27.306L47.146 26.28L47.146 30.46L41.826 31.41Q40.61 31.638 39.964 32.189Q39.318 32.74 39.318 33.766Q39.318 34.716 40.04 35.248Q40.762 35.78 41.826 35.78Q43.232 35.78 44.296 35.172Q45.36 34.564 45.949 33.519Q46.538 32.474 46.538 31.22L46.538 25.824Q46.538 24.646 45.607 23.848Q44.676 23.05 43.08 23.05Q41.56 23.05 40.401 23.886Q39.242 24.722 38.71 26.09L34.15 23.924Q34.758 22.176 36.088 20.922Q37.418 19.668 39.28 18.984Q41.142 18.3 43.346 18.3Q45.968 18.3 47.982 19.25Q49.996 20.2 51.117 21.891Q52.238 23.582 52.238 25.824L52.238 39.504L46.918 39.504L46.918 36.16L48.21 35.932Q47.298 37.3 46.196 38.193Q45.094 39.086 43.726 39.523Q42.358 39.96 40.686 39.96Z"/><path d="M56.418 39.504L56.418 18.756L61.738 18.756L61.738 22.86L61.434 21.948Q62.156 20.086 63.771 19.193Q65.386 18.3 67.552 18.3Q69.908 18.3 71.675 19.288Q73.442 20.276 74.43 22.043Q75.418 23.81 75.418 26.166L75.418 39.504L69.718 39.504L69.718 27.382Q69.718 26.166 69.243 25.292Q68.768 24.418 67.913 23.924Q67.058 23.43 65.918 23.43Q64.816 23.43 63.942 23.924Q63.068 24.418 62.593 25.292Q62.118 26.166 62.118 27.382L62.118 39.504Z"/><path d="M79.166 39.504L79.166 10.738L84.866 10.738L84.866 29.168L82.738 28.484L91.896 18.756L98.926 18.756L91.402 27.116L98.888 39.504L92.428 39.504L86.158 28.978L89.464 28.142L83.118 35.058L84.866 31.752L84.866 39.504Z"/></g><rect class="la-ponto" x="24.393" y="11.194" width="5.7" height="5.7" fill="#FF6F59"/></svg><p class="abertura-frase">Estratégia com tecnologia para pequenas e médias empresas</p></div>
+    <div class="cx-caixas">
+      <article class="caixa cx-qs" data-a="0.08189" data-b="0.13649"><h2>Quem somos</h2><p class="cx-lead">Somos a Fiank, uma agência de tecnologia para pequenas e médias empresas. Primeiro a gente entende aonde o seu negócio quer chegar. Depois construímos o que falta.</p></article>
+      <article class="caixa cx-qs" data-a="0.13649" data-b="0.1929"><p class="cx-lead">Muita empresa pequena não sabe por onde começar ou acaba comprando ferramenta solta. Nossa missão é desmistificar a tecnologia: explicar sem jargão e com exemplo do seu setor.</p></article>
+      <article class="caixa cx-qs" data-a="0.1929" data-b="0.24932"><p class="cx-lead">E você não fica sozinho nisso. Tem gente acompanhando o processo de ponta a ponta, e uma pessoa da Fiank confere o que as automações fazem.</p></article>
+      <article class="caixa cx-abre" data-a="0.2525" data-b="0.29754"><h2>O que fazemos</h2><p class="cx-lead">São cinco frentes. A gente começa pela que mais ajuda o seu negócio agora.</p><ul class="cx-indice"><li>Sites</li><li>Sistemas e aplicativos</li><li>Automação e IA</li><li>Dados e painéis</li><li>Marketing</li></ul></article>
+      <article class="caixa cx-frente" data-a="0.29754" data-b="0.33194"><h3>Sites</h3><p>Site da sua empresa, página de venda e loja virtual, com botão para o cliente chamar você no WhatsApp.</p><span class="cx-passo" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i></span></article>
+      <article class="caixa cx-frente" data-a="0.33194" data-b="0.36633"><h3>Sistemas e aplicativos</h3><p>Aplicativo ou sistema feito sob medida, do jeito que a sua empresa trabalha.</p><span class="cx-passo" aria-hidden="true"><i></i><i class=on></i><i></i><i></i><i></i></span></article>
+      <article class="caixa cx-frente" data-a="0.36633" data-b="0.40073"><h3>Automação e IA</h3><p>Automação que responde mensagem e monta orçamento usando IA, um programa que lê e escreve texto. Uma pessoa da Fiank confere o que ela faz.</p><span class="cx-passo" aria-hidden="true"><i></i><i></i><i class=on></i><i></i><i></i></span></article>
+      <article class="caixa cx-frente cx-frente-painel" data-a="0.40073" data-b="0.43512"><h3>Dados e painéis</h3><p>Os números do seu negócio limpos, validados e num lugar só, sem trabalho manual. Seu time fica livre para o que gera valor.</p><div class="cx-painel">
+  <a class="cx-painel-tela" href="https://app.powerbi.com/view?r=eyJrIjoiNjU2MTQzNGEtM2EyMi00MDJjLWEzMzktZGQ3M2U1M2E2YmNiIiwidCI6ImMxYjg1YzgxLTZlNzItNGE1Zi04ZmJiLTJlNjVjZTdhMGUxNSJ9&amp;pageName=912710cfcb84e510261a" target="_blank" rel="noopener" aria-label="Abrir o painel jurídico de demonstração em uma nova aba">
+    <video src="assets/painel/previa.mp4" poster="assets/painel/previa_capa.webp" width="960" height="540" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+  </a>
+  <p class="cx-painel-nota">Este é um painel de verdade, com dados fictícios. Clique e navegue.</p>
+  <div class="cx-painel-botoes">
+    <a class="cx-painel-ver" href="https://app.powerbi.com/view?r=eyJrIjoiNjU2MTQzNGEtM2EyMi00MDJjLWEzMzktZGQ3M2U1M2E2YmNiIiwidCI6ImMxYjg1YzgxLTZlNzItNGE1Zi04ZmJiLTJlNjVjZTdhMGUxNSJ9&amp;pageName=912710cfcb84e510261a" target="_blank" rel="noopener">Ver o painel</a>
+    <a class="botao-wa contorno" href="https://wa.me/5511927511754?text=Oi%2C%20vi%20o%20painel%20jur%C3%ADdico%20de%20demonstra%C3%A7%C3%A3o%20no%20site%20da%20Fiank%20e%20quero%20conversar%20sobre%20um%20painel%20para%20a%20minha%20empresa." aria-label="Falar no WhatsApp"><span class="cx-rotulo"><span class="cx-so-desk">Falar no </span>WhatsApp</span></a>
+  </div>
+</div><span class="cx-passo" aria-hidden="true"><i></i><i></i><i></i><i class=on></i><i></i></span></article>
+      <article class="caixa cx-frente" data-a="0.43512" data-b="0.46952"><h3>Marketing</h3><p>Perfil no Google, Instagram e conteúdo, para a sua empresa aparecer para quem está procurando.</p><span class="cx-passo" aria-hidden="true"><i></i><i></i><i></i><i></i><i class=on></i></span></article>
+      <article class="caixa " data-a="0.47771" data-b="0.53503"><h2>Como começa</h2><h3 class="cx-passo-t"><span class="cx-n" aria-hidden="true">1</span>Diagnóstico</h3><p>A gente conversa com você e com a sua equipe. Anotamos as tarefas que se repetem e quanto tempo cada uma toma, com os números que vocês nos passam.</p></article>
+      <article class="caixa " data-a="0.53503" data-b="0.58826"><h3 class="cx-passo-t"><span class="cx-n" aria-hidden="true">2</span>Proposta</h3><p>Depois mostramos o que fazer primeiro, o que fica para depois e por quê. Dizemos também o que a automação faz sozinha e onde ela para e passa para uma pessoa.</p></article>
+      <article class="caixa cx-fecho" data-a="0.58826" data-b="0.64149"><p class="cx-fecho-t">O mesmo time atende você do começo ao fim. Se o diagnóstico mostrar que agora não vale a pena, nós dizemos.</p></article>
+      <article class="caixa cx-comb topo" data-a="0.70546" data-b="0.7505"><h2>Combinados</h2><p class="cx-intro">Para quem contrata o acompanhamento mensal das automações:</p><ul><li>Atendemos de segunda a sexta, das 9h às 18h.</li><li>Pedido de ajuste a gente responde em até 1 dia útil.</li><li>Toda semana, uma pessoa da Fiank confere uma amostra do que a automação fez.</li><li>Cancelamento com 30 dias de aviso, sem fidelidade.</li></ul></article>
+      <article class="caixa cx-dados-c topo" data-a="0.7505" data-b="0.79377"><h2>Seus dados são seus</h2><p>Se você sair, leva tudo: regras, histórico e dados. Não usamos dado de cliente para treinar nada nem para outro fim.</p></article>
+    </div>
+    <footer class="cx-fim">
+      <p class="cx-fim-chamada">Chama a gente por um dos nossos canais. Tecnologia não precisa ser complicada, e nós vamos te mostrar.</p>
+      <div class="cx-fim-grade">
+        <a class="botao-wa grande" href="https://wa.me/5511927511754?text=Oi%2C%20vim%20pelo%20site%20da%20Fiank%20e%20quero%20conversar%20sobre%20a%20minha%20empresa.">Falar no WhatsApp</a>
+        <nav class="cx-canais" aria-label="Contatos">
+          <p class="cx-linha"><a href="tel:+5511927511754"><svg class="cx-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.6 4.2-2.1 1.4a11 11 0 0 0 5.4 5.4l1.4-2.1L19 14.5V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>(11) 92751-1754</span></a><span class="cx-sep" aria-hidden="true">∙</span><a href="mailto:contato@fiank.com.br"><svg class="cx-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>contato@fiank.com.br</span></a></p>
+          <p class="cx-linha"><a href="https://www.instagram.com/agenciafiank/" rel="noopener"><svg class="cx-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><span>@agenciafiank</span></a></p>
+        </nav>
+        <p class="cx-legal"><span>Mogi das Cruzes e Alto Tietê</span><a href="privacidade.html">Privacidade</a></p>
+      </div>
+      <p class="cx-fim-rodape"><svg class="avatar" aria-hidden="true" focusable="false"><use href="#avatar" width="100%" height="100%"/></svg><span>Fiank, Mogi das Cruzes (SP)</span></p>
+    </footer>
+    <div class="rolagem" aria-hidden="true"><span>Role para baixo</span><i></i></div>
+  </div>
 </section>
-<section class="contato" id="contato" aria-labelledby="c">
-<h2 id="c">Contato</h2>
-<ul>
-<li><a href="https://wa.me/5511927511754"><span>WhatsApp</span><span>(11) 92751-1754</span></a></li>
-<li><a href="https://www.instagram.com/agenciafiank"><span>Instagram</span><span>@agenciafiank</span></a></li>
-<li><a href="mailto:guilherme.moura@fiank.com.br"><span>E-mail</span><span>guilherme.moura@fiank.com.br</span></a></li>
-</ul>
-<a class="wa" href="https://wa.me/5511927511754">Chama a gente no WhatsApp</a>
-<p class="local">Mogi das Cruzes e Alto Tietê</p>
-</section>
+
+<!-- Reserva: movimento reduzido ou sem WebGL. Imagens renderizadas da própria cena, com as caixas em ordem. -->
+<div class="intro-estatico"><svg class="logo-a" viewBox="0 10 100 31" focusable="false" aria-hidden="true"><g fill="#FBF8F4"><path d="M2.508 39.504L2.508 11.194L21.888 11.194L21.888 16.324L8.398 16.324L8.398 23.506L19.988 23.506L19.988 28.636L8.398 28.636L8.398 39.504Z"/><path d="M24.393 39.504L24.393 18.756L30.093 18.756L30.093 39.504Z"/><path d="M40.686 39.96Q38.444 39.96 36.81 39.238Q35.176 38.516 34.302 37.167Q33.428 35.818 33.428 33.956Q33.428 32.208 34.226 30.859Q35.024 29.51 36.677 28.598Q38.33 27.686 40.8 27.306L47.146 26.28L47.146 30.46L41.826 31.41Q40.61 31.638 39.964 32.189Q39.318 32.74 39.318 33.766Q39.318 34.716 40.04 35.248Q40.762 35.78 41.826 35.78Q43.232 35.78 44.296 35.172Q45.36 34.564 45.949 33.519Q46.538 32.474 46.538 31.22L46.538 25.824Q46.538 24.646 45.607 23.848Q44.676 23.05 43.08 23.05Q41.56 23.05 40.401 23.886Q39.242 24.722 38.71 26.09L34.15 23.924Q34.758 22.176 36.088 20.922Q37.418 19.668 39.28 18.984Q41.142 18.3 43.346 18.3Q45.968 18.3 47.982 19.25Q49.996 20.2 51.117 21.891Q52.238 23.582 52.238 25.824L52.238 39.504L46.918 39.504L46.918 36.16L48.21 35.932Q47.298 37.3 46.196 38.193Q45.094 39.086 43.726 39.523Q42.358 39.96 40.686 39.96Z"/><path d="M56.418 39.504L56.418 18.756L61.738 18.756L61.738 22.86L61.434 21.948Q62.156 20.086 63.771 19.193Q65.386 18.3 67.552 18.3Q69.908 18.3 71.675 19.288Q73.442 20.276 74.43 22.043Q75.418 23.81 75.418 26.166L75.418 39.504L69.718 39.504L69.718 27.382Q69.718 26.166 69.243 25.292Q68.768 24.418 67.913 23.924Q67.058 23.43 65.918 23.43Q64.816 23.43 63.942 23.924Q63.068 24.418 62.593 25.292Q62.118 26.166 62.118 27.382L62.118 39.504Z"/><path d="M79.166 39.504L79.166 10.738L84.866 10.738L84.866 29.168L82.738 28.484L91.896 18.756L98.926 18.756L91.402 27.116L98.888 39.504L92.428 39.504L86.158 28.978L89.464 28.142L83.118 35.058L84.866 31.752L84.866 39.504Z"/></g><rect class="la-ponto" x="24.393" y="11.194" width="5.7" height="5.7" fill="#FF6F59"/></svg><p class="abertura-frase">Estratégia com tecnologia para pequenas e médias empresas</p></div>
+<ol id="estatico" class="estatico" aria-label="Sequência da cena em imagens">
+  <li><picture><source media="(max-width: 700px)" srcset="estaticos/m1.webp"><img src="estaticos/d1.webp" width="1440" height="900" loading="lazy" alt="Visto de trás das peças pretas, as brancas jogam o peão de e2 para e4."></picture><div class="cx-estaticas"><article class="caixa cx-qs"><h2>Quem somos</h2><p class="cx-lead">Somos a Fiank, uma agência de tecnologia para pequenas e médias empresas. Primeiro a gente entende aonde o seu negócio quer chegar. Depois construímos o que falta.</p></article><article class="caixa cx-qs"><p class="cx-lead">Muita empresa pequena não sabe por onde começar ou acaba comprando ferramenta solta. Nossa missão é desmistificar a tecnologia: explicar sem jargão e com exemplo do seu setor.</p></article><article class="caixa cx-qs"><p class="cx-lead">E você não fica sozinho nisso. Tem gente acompanhando o processo de ponta a ponta, e uma pessoa da Fiank confere o que as automações fazem.</p></article></div></li>
+  <li><picture><source media="(max-width: 700px)" srcset="estaticos/m2.webp"><img src="estaticos/d2.webp" width="1440" height="900" loading="lazy" alt="De perto, o bispo preto de f8 e o peão de g6 que abriu a diagonal."></picture><div class="cx-estaticas"><article class="caixa cx-abre"><h2>O que fazemos</h2><p class="cx-lead">São cinco frentes. A gente começa pela que mais ajuda o seu negócio agora.</p><ul class="cx-indice"><li>Sites</li><li>Sistemas e aplicativos</li><li>Automação e IA</li><li>Dados e painéis</li><li>Marketing</li></ul></article><article class="caixa cx-frente"><h3>Sites</h3><p>Site da sua empresa, página de venda e loja virtual, com botão para o cliente chamar você no WhatsApp.</p><span class="cx-passo" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i></span></article><article class="caixa cx-frente"><h3>Sistemas e aplicativos</h3><p>Aplicativo ou sistema feito sob medida, do jeito que a sua empresa trabalha.</p><span class="cx-passo" aria-hidden="true"><i></i><i class=on></i><i></i><i></i><i></i></span></article><article class="caixa cx-frente"><h3>Automação e IA</h3><p>Automação que responde mensagem e monta orçamento usando IA, um programa que lê e escreve texto. Uma pessoa da Fiank confere o que ela faz.</p><span class="cx-passo" aria-hidden="true"><i></i><i></i><i class=on></i><i></i><i></i></span></article><article class="caixa cx-frente cx-frente-painel"><h3>Dados e painéis</h3><p>Os números do seu negócio limpos, validados e num lugar só, sem trabalho manual. Seu time fica livre para o que gera valor.</p><div class="cx-painel">
+  <a class="cx-painel-tela" href="https://app.powerbi.com/view?r=eyJrIjoiNjU2MTQzNGEtM2EyMi00MDJjLWEzMzktZGQ3M2U1M2E2YmNiIiwidCI6ImMxYjg1YzgxLTZlNzItNGE1Zi04ZmJiLTJlNjVjZTdhMGUxNSJ9&amp;pageName=912710cfcb84e510261a" target="_blank" rel="noopener" aria-label="Abrir o painel jurídico de demonstração em uma nova aba">
+    <video src="assets/painel/previa.mp4" poster="assets/painel/previa_capa.webp" width="960" height="540" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+  </a>
+  <p class="cx-painel-nota">Este é um painel de verdade, com dados fictícios. Clique e navegue.</p>
+  <div class="cx-painel-botoes">
+    <a class="cx-painel-ver" href="https://app.powerbi.com/view?r=eyJrIjoiNjU2MTQzNGEtM2EyMi00MDJjLWEzMzktZGQ3M2U1M2E2YmNiIiwidCI6ImMxYjg1YzgxLTZlNzItNGE1Zi04ZmJiLTJlNjVjZTdhMGUxNSJ9&amp;pageName=912710cfcb84e510261a" target="_blank" rel="noopener">Ver o painel</a>
+    <a class="botao-wa contorno" href="https://wa.me/5511927511754?text=Oi%2C%20vi%20o%20painel%20jur%C3%ADdico%20de%20demonstra%C3%A7%C3%A3o%20no%20site%20da%20Fiank%20e%20quero%20conversar%20sobre%20um%20painel%20para%20a%20minha%20empresa." aria-label="Falar no WhatsApp"><span class="cx-rotulo"><span class="cx-so-desk">Falar no </span>WhatsApp</span></a>
+  </div>
+</div><span class="cx-passo" aria-hidden="true"><i></i><i></i><i></i><i class=on></i><i></i></span></article><article class="caixa cx-frente"><h3>Marketing</h3><p>Perfil no Google, Instagram e conteúdo, para a sua empresa aparecer para quem está procurando.</p><span class="cx-passo" aria-hidden="true"><i></i><i></i><i></i><i></i><i class=on></i></span></article></div></li>
+  <li><picture><source media="(max-width: 700px)" srcset="estaticos/m3.webp"><img src="estaticos/d3.webp" width="1440" height="900" loading="lazy" alt="O bispo preto chegou a g7, no começo da diagonal longa."></picture><div class="cx-estaticas"><article class="caixa "><h2>Como começa</h2><h3 class="cx-passo-t"><span class="cx-n" aria-hidden="true">1</span>Diagnóstico</h3><p>A gente conversa com você e com a sua equipe. Anotamos as tarefas que se repetem e quanto tempo cada uma toma, com os números que vocês nos passam.</p></article><article class="caixa "><h3 class="cx-passo-t"><span class="cx-n" aria-hidden="true">2</span>Proposta</h3><p>Depois mostramos o que fazer primeiro, o que fica para depois e por quê. Dizemos também o que a automação faz sozinha e onde ela para e passa para uma pessoa.</p></article><article class="caixa cx-fecho"><p class="cx-fecho-t">O mesmo time atende você do começo ao fim. Se o diagnóstico mostrar que agora não vale a pena, nós dizemos.</p></article></div></li>
+  <li><picture><source media="(max-width: 700px)" srcset="estaticos/m4.webp"><img src="estaticos/d4.webp" width="1440" height="900" loading="lazy" alt="A diagonal acesa de g7 até a torre branca em a1, com o bispo preto em g7 e o tabuleiro inteiro à vista."></picture><div class="cx-estaticas"><article class="caixa cx-comb topo"><h2>Combinados</h2><p class="cx-intro">Para quem contrata o acompanhamento mensal das automações:</p><ul><li>Atendemos de segunda a sexta, das 9h às 18h.</li><li>Pedido de ajuste a gente responde em até 1 dia útil.</li><li>Toda semana, uma pessoa da Fiank confere uma amostra do que a automação fez.</li><li>Cancelamento com 30 dias de aviso, sem fidelidade.</li></ul></article><article class="caixa cx-dados-c topo"><h2>Seus dados são seus</h2><p>Se você sair, leva tudo: regras, histórico e dados. Não usamos dado de cliente para treinar nada nem para outro fim.</p></article></div></li>
+  <li><picture><source media="(max-width: 700px)" srcset="estaticos/m5.webp"><img src="estaticos/d5.webp" width="1440" height="900" loading="lazy" alt="Fiank, Agência de Tecnologia. O pingo do i é a casa que veio pela diagonal."></picture><footer class="cx-fim cx-fim-estatico" id="fim-estatico">
+      <p class="cx-fim-chamada">Chama a gente por um dos nossos canais. Tecnologia não precisa ser complicada, e nós vamos te mostrar.</p>
+      <div class="cx-fim-grade">
+        <a class="botao-wa grande" href="https://wa.me/5511927511754?text=Oi%2C%20vim%20pelo%20site%20da%20Fiank%20e%20quero%20conversar%20sobre%20a%20minha%20empresa.">Falar no WhatsApp</a>
+        <nav class="cx-canais" aria-label="Contatos">
+          <p class="cx-linha"><a href="tel:+5511927511754"><svg class="cx-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h3.5l1.6 4.2-2.1 1.4a11 11 0 0 0 5.4 5.4l1.4-2.1L19 14.5V18a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>(11) 92751-1754</span></a><span class="cx-sep" aria-hidden="true">∙</span><a href="mailto:contato@fiank.com.br"><svg class="cx-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><span>contato@fiank.com.br</span></a></p>
+          <p class="cx-linha"><a href="https://www.instagram.com/agenciafiank/" rel="noopener"><svg class="cx-ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><span>@agenciafiank</span></a></p>
+        </nav>
+        <p class="cx-legal"><span>Mogi das Cruzes e Alto Tietê</span><a href="privacidade.html">Privacidade</a></p>
+      </div>
+      <p class="cx-fim-rodape"><svg class="avatar" aria-hidden="true" focusable="false"><use href="#avatar" width="100%" height="100%"/></svg><span>Fiank, Mogi das Cruzes (SP)</span></p>
+    </footer></li>
+</ol>
 </main>
-<footer><p>&copy; 2026 Fiank</p></footer>
+
+<!-- Portfolio fora do fluxo por decisao do Guilherme (03/12/2026): documentos de exemplo, painel juridico e Tabuleiro.
+     O codigo fica guardado aqui, inerte. Para voltar, tirar do template e posicionar de novo. -->
+<template id="portfolio-oculto">
+<section id="trabalhos" class="secao mesa" aria-labelledby="trabalhos-t">
+  <div class="miolo">
+    <div class="cabeca largo">
+      <h2 id="trabalhos-t">Trabalhos</h2>
+      <p class="lead">Estes são exemplos que mostram como nós trabalhamos. Os dados são fictícios: as empresas e as pessoas não existem.</p>
+    </div>
+
+    <ul class="documentos">
+      <li class="doc">
+        <div class="papeis">
+          <button class="papel" type="button" data-abrir="diagnostico" aria-haspopup="dialog" aria-label="Abrir a página inteira do relatório do diagnóstico, ampliada">
+            <img class="" src="img/docs/diagnostico_1x.webp" srcset="img/docs/diagnostico_1x.webp 595w, img/docs/diagnostico_2x.webp 1190w" sizes="(min-width:900px) 420px, 88vw" width="1190" height="1684" loading="lazy" decoding="async" alt="Relatório do diagnóstico da Oficina Exemplo, empresa fictícia. Tabela com três tarefas que se repetem, total de 12,5 horas por semana, e dois quadros: o que a automação faz bem e onde ela erra.">
+          </button>
+        </div>
+        <h3>Relatório do diagnóstico</h3>
+        <p class="etiqueta">Exemplo, dados fictícios</p>
+        <p>Uma oficina fictícia não sabia quanto tempo gastava com orçamentos, respostas e lembretes. Anotamos as três tarefas com os números que ela passou: 12,5 horas por semana. O relatório diz o que a automação faz bem e onde ela erra.</p>
+        <button class="abrir" type="button" data-abrir="diagnostico"><span><span class="t-toque">Toque</span><span class="t-clique">Clique</span> para abrir a página inteira</span></button>
+      </li>
+      <li class="doc">
+        <div class="papeis dois">
+          <button class="papel" type="button" data-abrir="proposta" aria-haspopup="dialog" aria-label="Abrir as duas páginas da proposta, ampliadas">
+            <img class="" src="img/docs/proposta_p1_1x.webp" srcset="img/docs/proposta_p1_1x.webp 595w, img/docs/proposta_p1_2x.webp 1190w" sizes="(min-width:900px) 420px, 88vw" width="1190" height="1300" loading="lazy" decoding="async" alt="Proposta para a Oficina Exemplo, empresa fictícia, versão sem os valores. Blocos: o que a automação faz, por que começar por ela, onde ela para e sobre o piloto.">
+          </button>
+          <button class="papel segundo" type="button" data-abrir="proposta" aria-haspopup="dialog" aria-label="Abrir as duas páginas da proposta, ampliadas">
+            <img class="" src="img/docs/proposta_p2_1x.webp" srcset="img/docs/proposta_p2_1x.webp 595w, img/docs/proposta_p2_2x.webp 1190w" sizes="(min-width:900px) 420px, 88vw" width="1190" height="1040" loading="lazy" decoding="async" alt="Segunda página da proposta: o que a mensalidade inclui e o quadro Seus dados são seus.">
+          </button>
+        </div>
+        <h3>Proposta</h3>
+        <p class="etiqueta">Exemplo, dados fictícios</p>
+        <p>O dono quer saber o que será feito e até onde a automação vai. A proposta mostra o que ela faz, por que começar por aí, onde ela para e passa para uma pessoa, e o que o piloto precisa provar. Versão sem os valores: o cliente recebe a proposta completa.</p>
+        <button class="abrir" type="button" data-abrir="proposta"><span><span class="t-toque">Toque</span><span class="t-clique">Clique</span> para abrir as duas páginas</span></button>
+      </li>
+      <li class="doc">
+        <div class="papeis">
+          <button class="papel" type="button" data-abrir="relatorio" aria-haspopup="dialog" aria-label="Abrir a página inteira do relatório mensal, ampliada">
+            <img class="" src="img/docs/relatorio_mensal_1x.webp" srcset="img/docs/relatorio_mensal_1x.webp 595w, img/docs/relatorio_mensal_2x.webp 1190w" sizes="(min-width:900px) 420px, 88vw" width="1190" height="1684" loading="lazy" decoding="async" alt="Relatório mensal de outubro de 2026 da Oficina Exemplo, empresa fictícia. Três números: 120 orçamentos feitos, 30 horas devolvidas e 2 ajustes nas regras. Tabela com a conta, gráfico de barras de orçamentos por semana (28, 31, 30 e 31) e dois quadros: onde errou e o que mudamos nas regras.">
+          </button>
+        </div>
+        <h3>Relatório mensal</h3>
+        <p class="etiqueta">Exemplo, dados fictícios</p>
+        <p>Todo mês, a conta aberta: 120 orçamentos, 30 horas devolvidas, 3 orçamentos com preço antigo corrigidos e o que mudou nas regras. A conta mede o tempo que a automação evitou, não dinheiro economizado.</p>
+        <button class="abrir" type="button" data-abrir="relatorio"><span><span class="t-toque">Toque</span><span class="t-clique">Clique</span> para abrir a página inteira</span></button>
+      </li>
+    </ul>
+
+    <article class="faixa painel" aria-labelledby="f-painel">
+      <div class="faixa-titulo">
+        <h3 id="f-painel">Painel jurídico de demonstração</h3>
+        <p class="etiqueta">Demonstração</p>
+      </div>
+      <div class="faixa-corpo">
+        <p>Quem cuida de muitos processos precisa ver, num lugar só, as ações, as decisões e onde elas acontecem. Montamos um painel para uma empresa fictícia de indústria e distribuição de alimentos, a Alimentos Exemplo, com processos, decisões, mapa e controles. Todos os dados são inventados. O acesso é liberado por tempo limitado.</p>
+        <div class="faixa-acao">
+          <a class="botao-wa grande" href="https://wa.me/5511927511754?text=Oi%2C%20vi%20o%20painel%20jur%C3%ADdico%20de%20demonstra%C3%A7%C3%A3o%20no%20site%20da%20Fiank%20e%20quero%20pedir%20acesso.">Pedir acesso pelo WhatsApp</a>
+          <p class="discreta">As telas do painel entram em breve.</p>
+        </div>
+      </div>
+      <!-- Espaço pronto para 1 a 3 capturas do painel: remover o atributo hidden e colocar as imagens (figure > img) aqui. -->
+      <div class="capturas" hidden></div>
+    </article>
+
+    <article class="faixa tabuleiro" aria-labelledby="f-tab">
+      <div class="tabuleiro-texto">
+        <h3 id="f-tab">Tabuleiro</h3>
+        <p class="etiqueta">Prova de conceito</p>
+        <p>Aplicativo de controle de despesas que a Fiank criou, para Android e web, com divisão de despesas com outra pessoa. Está em teste fechado e ainda não está aberto ao público. As telas são de demonstração, com pessoas fictícias.</p>
+      </div>
+      <div class="aparelhos">
+        <img class="tela-desktop" src="img/tabuleiro/desktop_inicio_1x.webp" srcset="img/tabuleiro/desktop_inicio_1x.webp 720w, img/tabuleiro/desktop_inicio_2x.webp 1440w" sizes="(min-width:900px) 560px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="Tela de demonstração do aplicativo Tabuleiro, versão web, com dados e pessoas fictícias.">
+        <img class="tela-celular um" src="img/tabuleiro/celular_divisao_1x.webp" srcset="img/tabuleiro/celular_divisao_1x.webp 270w, img/tabuleiro/celular_divisao_2x.webp 540w" sizes="(min-width:900px) 170px, 34vw" width="540" height="1200" loading="lazy" decoding="async" alt="Tela de demonstração do aplicativo Tabuleiro no celular, com a divisão do mês entre duas pessoas fictícias.">
+        <img class="tela-celular dois" src="img/tabuleiro/celular_lancamentos_1x.webp" srcset="img/tabuleiro/celular_lancamentos_1x.webp 270w, img/tabuleiro/celular_lancamentos_2x.webp 540w" sizes="(min-width:900px) 170px, 34vw" width="540" height="1200" loading="lazy" decoding="async" alt="Tela de demonstração do aplicativo Tabuleiro no celular, com a lista de lançamentos, dados fictícios.">
+      </div>
+    </article>
+  </div>
+</section>
+</template>
+
+<!-- "Nos conheca melhor": caixa Quem faz guardada (decisao do Guilherme, 04/12/2026). Inerte; reaproveitar na secao propria. -->
+<template id="nos-conheca-melhor">
+<!-- Caixa original: (4, 'cx-quem topo', R(0.645), R(0.722)) em montar_index.py. Texto e marcacao como estavam na v4b. -->
+<article class="caixa cx-quem topo"><img src="img/guilherme_1x.webp" srcset="img/guilherme_1x.webp 480w, img/guilherme_2x.webp 960w" sizes="120px" width="480" height="600" loading="lazy" decoding="async" alt="Retrato de Guilherme Moura."><div><h2>Quem faz</h2><p>Hoje quem faz o trabalho da Fiank é uma pessoa só: Guilherme Rodrigues de Moura. Dizemos isso às claras.</p><p class="cx-mais">Ele atende você do primeiro contato até o acompanhamento depois da entrega.</p></div></article>
+
+</template>
+
+<dialog id="ampliada" class="ampliada" aria-labelledby="ampliada-titulo">
+  <div class="ampliada-topo">
+    <h2 id="ampliada-titulo">Página inteira</h2>
+    <button type="button" class="fechar" data-fechar>Fechar</button>
+  </div>
+  <p class="dica-lado">Use dois dedos para ampliar e arraste para ver a página.</p>
+  <div class="ampliada-rolagem" tabindex="0" aria-label="Página ampliada, role para ver tudo"></div>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
