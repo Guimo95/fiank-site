@@ -1,7 +1,6 @@
 // Entrada. Decide entre a cena 3D dirigida pela rolagem e a reserva de imagens paradas.
 const html = document.documentElement;
 const params = new URLSearchParams(location.search);
-const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches && !params.has('movimento');
 
 function semCena(motivo) {
   html.classList.add('sem-cena');
@@ -17,10 +16,8 @@ function temWebGL() {
   }
 }
 
-if (reduzido) {
-  // CSS ja mostra as imagens; nada de JS de cena, nada de rolagem dirigindo.
-  console.info('[cena] movimento reduzido: sequencia de imagens');
-} else if (!temWebGL()) {
+// 09/12/2026: a cena roda tambem com movimento reduzido no sistema (decisao do Guilherme); as imagens so ficam para quem nao tem WebGL2
+if (!temWebGL()) {
   semCena('sem WebGL2');
 } else {
   try {
@@ -43,4 +40,3 @@ if (reduzido) {
     window.__pronto = true;
   }
 }
-if (reduzido) window.__pronto = true;

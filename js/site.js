@@ -8,7 +8,7 @@
   const pular = document.querySelector('.barra-pular');
   html.classList.add('js');
 
-  const semCena = () => reduzido || html.classList.contains('sem-cena');
+  const semCena = () => html.classList.contains('sem-cena');
 
   // fase da barra: "cena" enquanto a animacao roda; "site" quando o logo fecha e os contatos aparecem
   function fase() {

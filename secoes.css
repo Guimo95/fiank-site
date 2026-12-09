@@ -23,10 +23,6 @@ html{scroll-padding-top:var(--barra)}
   html.sem-cena .barra-pular{display:none}
   html.sem-cena .barra::before{background:linear-gradient(180deg,#0e0d0c 0,#0e0d0c var(--barra),rgba(14,13,12,0) calc(var(--barra) + 28px))}
 }
-@media (max-width:700px) and (prefers-reduced-motion:reduce){
-  .barra-pular{display:none}
-  .barra::before{background:linear-gradient(180deg,#0e0d0c 0,#0e0d0c var(--barra),rgba(14,13,12,0) calc(var(--barra) + 28px))}
-}
 .barra-voltar{display:none;font:600 .9375rem/1 var(--fonte-titulo);color:var(--cor-pedra);align-items:center;min-height:44px;padding:0 4px}
 .barra-voltar:hover{color:var(--cor-creme)}
 .barra[data-fase="site"] .barra-voltar{display:inline-flex}

@@ -27,11 +27,7 @@ body{font-family:var(--fonte-texto);background:var(--fundo);font-variant-ligatur
 .estatico img{display:block;width:100%;height:auto}
 .estatico li+li{margin-top:2px}
 
-/* Movimento reduzido ou sem WebGL: sem cena presa, sem rolagem dirigindo nada */
-@media (prefers-reduced-motion:reduce){
-  .cena{display:none}
-  .estatico{display:block}
-}
+/* Sem WebGL: sem cena presa, sem rolagem dirigindo nada */
 .sem-cena .cena{display:none}
 .sem-cena .estatico{display:block}
 /* modo captura: ?p=0.5 congela a cena num ponto, sem rolagem */
@@ -51,7 +47,6 @@ html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-track{background:var(
 .abertura-frase{margin:0;font-family:var(--fonte-titulo);font-weight:600;font-size:clamp(1.0625rem,.95rem + .5vw,1.375rem);line-height:1.3;letter-spacing:0;color:var(--cor-creme);text-wrap:balance;max-width:30ch;text-shadow:0 1px 16px rgba(14,13,12,.8)}
 .intro-estatico{display:none}
 @media (max-width:700px){.abertura{top:calc(var(--barra) + 10px)}.abertura .logo-a{width:min(220px,54vw)}.abertura-frase{font-size:1.0625rem}}
-@media (prefers-reduced-motion:reduce){.intro-estatico{display:flex;flex-direction:column;align-items:center;gap:12px}.abertura{display:none}}
 .sem-cena .intro-estatico{display:flex;flex-direction:column;align-items:center;gap:12px}.sem-cena .abertura{display:none}
 
 /* cortina do pular e do voltar */
