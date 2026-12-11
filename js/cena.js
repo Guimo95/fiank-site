@@ -10,11 +10,11 @@ const COR = {
 };
 const TOTAL = 10000; // ms de linha do tempo; a rolagem mapeia 0..1 nela
 const T = (f) => f * TOTAL;
-// Rolagem total da linha do tempo, em vh de percurso (secao 1289vh menos a altura da tela). Tudo abaixo e escrito em vh e vira fracao aqui.
+// Rolagem total da linha do tempo, em vh de percurso (secao 1239vh menos a altura da tela). Tudo abaixo e escrito em vh e vira fracao aqui.
 // Rodada 5 (04/12/2026): o final (do fim da ultima caixa ate o rodape) encurtou CUT_VH vh, comprimido de forma uniforme. Antes: NTR 1189.
 const NTR_ANTIGO = 1189;
 const CUT_A = 872; // vh onde termina a ultima caixa; so o que vem depois comprime
-const CUT_VH = 90; // vh retirados do final
+const CUT_VH = 50; // vh retirados do final (rodada 5: 90; 10/12/2026: 50, para caber o Fi-ânk virando Fiank)
 const NTR = NTR_ANTIGO - CUT_VH;
 const KF = (NTR_ANTIGO - CUT_A - CUT_VH) / (NTR_ANTIGO - CUT_A);
 const S = (vh) => (vh <= CUT_A ? vh : CUT_A + (vh - CUT_A) * KF);
@@ -35,6 +35,8 @@ const R = (f) => {
 const RG = (f) => R(f) + V(GIRO); // R deslocado pelo giro mais longo
 const DUR = (df) => T((df * 900) / NTR); // duracao antiga (fracao) -> duracao nova, mesma rolagem em vh
 const DV = (vh) => T(V(vh));
+const SS = (s) => T(s / NTR); // posicao ou duracao ja em vh de rolagem (o final comprimido), sem passar por S; usada no fechamento Fi-ânk -> Fiank
+const MEIO_FIANK = 12.046; // metade do que "Fi-ânk" e mais largo que "Fiank", em unidades do viewBox do logo (igual a DESLOC/2 em montar_index.py)
 const FASE = { pingo0: 960 - CORTE_D, pingo1: 1150 - CORTE_D, veu0: 925 - CORTE_D, veu1: 1005 - CORTE_D, bispo0: 930 - CORTE_D, bispo1: 960 - CORTE_D }; // vh do percurso
 const PY = 0.02; // altura do topo das casas
 
@@ -119,6 +121,8 @@ const ReflexoShader = {
 };
 
 export async function criarCena({ canvas, palco, secao, ponto, congelar = null, forcarQualidade = null }) {
+  // o pingo 3D pousa no i de "Fi-ânk" (letras ainda afastadas): mede num pingo de referencia parado, que nao entra na animacao das letras
+  const pontoMedida = document.getElementById('ponto-ref') || ponto;
   const movel = forcarQualidade ? forcarQualidade === 'baixa' : matchMedia('(max-width: 700px), (pointer: coarse)').matches;
 
   // ---------- renderer ----------
@@ -401,7 +405,7 @@ export async function criarCena({ canvas, palco, secao, ponto, congelar = null, 
     const yPingo = 3.1;
     // centro do pingo do DOM em coordenadas do palco
     const rp = palco.getBoundingClientRect();
-    const rd = ponto.getBoundingClientRect();
+    const rd = pontoMedida.getBoundingClientRect();
     const cx = rd.left + rd.width / 2 - rp.left;
     const cy = rd.top + rd.height / 2 - rp.top;
     const ndc = new THREE.Vector3((cx / W) * 2 - 1, -((cy / H) * 2 - 1), 0.5).unproject(cam);
@@ -462,10 +466,13 @@ export async function criarCena({ canvas, palco, secao, ponto, congelar = null, 
   // ---------- linha do tempo (anime.js v4 + adaptador three) ----------
   const prog = { p: 0 };
   const fim = palco.querySelector('.cx-fim');
+  // baloes com link ou botao (paineis, DIAGNOSTICO) so recebem clique/foco quando estao visiveis: a cena so os apaga por opacidade
+  const comLink = [...palco.querySelectorAll('.cx-caixas .caixa')].filter((c) => c.querySelector('a, button'));
+  comLink.forEach((c) => { c.inert = true; });
   const tl = createTimeline({
     defaults: { ease: 'inOutSine' },
     autoplay: congelar !== null ? false : onScroll({ target: secao, enter: 'top top', leave: 'bottom bottom', sync: 0.35 }),
-    onUpdate: () => { sujo = true; document.dispatchEvent(new Event('cena-atualizou')); if (fim) { const ativo = parseFloat(fim.style.opacity) > 0.02; /* ativo assim que o fade comeca */ if (fim.inert === ativo) fim.inert = !ativo; } },
+    onUpdate: () => { sujo = true; document.dispatchEvent(new Event('cena-atualizou')); for (const c of comLink) { const vis = parseFloat(c.style.opacity) > 0.6; if (c.inert === vis) c.inert = !vis; } if (fim) { const ativo = parseFloat(fim.style.opacity) > 0.02; /* ativo assim que o fade comeca */ if (fim.inert === ativo) fim.inert = !ativo; } },
   });
   tl.add(prog, { p: [0, 1], duration: TOTAL, ease: 'linear' }, 0);
   // 1. brancas: e2 -> e4, logo no comeco da rolagem
@@ -489,12 +496,23 @@ export async function criarCena({ canvas, palco, secao, ponto, congelar = null, 
   // 6. o tabuleiro escurece (luzes) e o pingo se transforma em logo: gira, desloca e encolhe ate o pingo do i, com as letras aparecendo
   tl.add(veuMat, { opacity: [0, 0.93], duration: DD(FASE.veu0, FASE.veu1 - FASE.veu0), ease: 'inOutSine' }, DV(FASE.veu0));
   tl.add(estado, { ponto: [0, 1], duration: DD(FASE.pingo0, FASE.pingo1 - FASE.pingo0), ease: 'linear' }, DV(FASE.pingo0)); // linear: cada propriedade tem a sua curva em desenhar()
-  // 7. as letras do logo, uma a uma, enquanto o pingo viaja (a letra i fica pronta antes de o pingo pousar)
-  tl.add('.marca .letra', {
-    opacity: [0, 1], translateY: [10, 0], duration: DD(1088 - CORTE_D, 40), ease: 'outCubic',
-    delay: (el, i) => i * DD(1088 - CORTE_D, 12),
-  }, DV(1088 - CORTE_D));
-  tl.add('.marca .sub', { opacity: [0, 1], translateY: [6, 0], duration: DD(1168 - CORTE_D, 30), ease: 'outCubic' }, DV(1168 - CORTE_D));
+  // 7. o logo aparece como "Fi-ânk" (centrado), letra a letra, enquanto o pingo viaja; o i fica pronto antes de o pingo pousar
+  //    (posicoes em vh de rolagem; o pingo pousa em ~1069)
+  const Lt = [...palco.querySelectorAll('.marca .letra')]; // F i a n k
+  const hifen = palco.querySelector('.marca .hifen');
+  const acento = palco.querySelector('.marca .acento');
+  [Lt[0], Lt[1], hifen, Lt[2], Lt[3], Lt[4]].forEach((el, i) => {
+    // o hifen tem transform no proprio atributo SVG: so a opacidade, para o CSS nao sobrescrever a posicao
+    const anim = el === hifen ? { opacity: [0, 1] } : { opacity: [0, 1], translateY: [10, 0] };
+    tl.add(el, { ...anim, duration: SS(26), ease: 'outCubic' }, SS(1010 + i * 8));
+  });
+  tl.add(acento, { opacity: [0, 1], duration: SS(26), ease: 'outCubic' }, SS(1010 + 3 * 8));
+  // 7b. depois do pouso e de uma pausa para ler "Fi-ânk": o hifen some, o acento cai e some, e as letras se juntam em "Fiank"
+  tl.add(hifen, { opacity: [1, 0], duration: SS(9), ease: 'inOutSine' }, SS(1084));
+  tl.add(acento, { opacity: [1, 0], translateY: [0, 9], duration: SS(9), ease: 'inQuad' }, SS(1084));
+  tl.add('.marca .g-fi', { translateX: [-MEIO_FIANK, 0], duration: SS(20), ease: 'inOutCubic' }, SS(1088)); // F, i e o pingo, para a direita
+  tl.add('.marca .g-ank', { translateX: [MEIO_FIANK, 0], duration: SS(20), ease: 'inOutCubic' }, SS(1088)); // a, n e k, para a esquerda
+  tl.add('.marca .sub', { opacity: [0, 1], translateY: [6, 0], duration: SS(16), ease: 'outCubic' }, SS(1100));
 
   // 8. textos em caixas, presos a mesma linha do tempo (data-a e data-b no HTML: inicio e fim, como fracao da rolagem)
   const DIN = DV(11);
@@ -618,6 +636,9 @@ export async function criarCena({ canvas, palco, secao, ponto, congelar = null, 
   }
 
   function ajustar() {
+    // altura util do logo: acima do rodape de contatos (menos a parte transparente do degrade)
+    // o logo e a tagline terminam 24 px acima do paragrafo "Chama a gente" (folga do topo do rodape = --pt)
+    if (fim) palco.style.setProperty('--fim-h', Math.max(0, fim.offsetHeight - parseFloat(getComputedStyle(fim).paddingTop) + 24) + 'px');
     const r = palco.getBoundingClientRect();
     W = Math.max(1, Math.round(r.width));
     H = Math.max(1, Math.round(r.height));

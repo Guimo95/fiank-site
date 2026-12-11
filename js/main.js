@@ -7,6 +7,9 @@ function semCena(motivo) {
   console.info('[cena] reserva de imagens:', motivo);
 }
 
+// tela de carga (embutida no index): some quando a cena esta pronta, com erro ou na reserva sem WebGL2
+const fimCarga = () => window.fimCarga && window.fimCarga();
+
 function temWebGL() {
   try {
     const c = document.createElement('canvas');
@@ -19,6 +22,7 @@ function temWebGL() {
 // 09/12/2026: a cena roda tambem com movimento reduzido no sistema (decisao do Guilherme); as imagens so ficam para quem nao tem WebGL2
 if (!temWebGL()) {
   semCena('sem WebGL2');
+  fimCarga();
 } else {
   try {
     const { criarCena } = await import('./cena.js');
@@ -34,9 +38,11 @@ if (!temWebGL()) {
     });
     window.__cena = cena;
     window.__pronto = true;
+    fimCarga();
   } catch (e) {
     console.error(e);
     semCena('erro ao iniciar a cena: ' + e.message);
     window.__pronto = true;
+    fimCarga();
   }
 }

@@ -31,7 +31,7 @@
 
 
   // Previa do painel (caixa "Dados e paineis"): o video so baixa e toca com a caixa visivel e pausa ao sair;
-  // com movimento reduzido fica so a capa. Fora de vista, os links ficam inertes (a caixa da cena so some por opacidade).
+  // toca tambem com movimento reduzido (decisao de 10/12/2026). Fora de vista, os links ficam inertes (a caixa da cena so some por opacidade).
   document.querySelectorAll('.cx-painel').forEach((bloco) => {
     const video = bloco.querySelector('video');
     const caixa = bloco.closest('.caixa');
@@ -44,8 +44,8 @@
       if (vis === ativo) return;
       ativo = vis;
       if (emCena) bloco.inert = !vis;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      if (vis) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } else video.pause();
+      // o video toca tambem com movimento reduzido no sistema (mesma decisao da cena, 09/12/2026): e mudo, em loop e decorativo
+      if (vis) { video.muted = true; const p = video.play(); if (p && p.catch) p.catch(() => {}); } else video.pause();
     }
     let t = 0;
     const agendar = () => { if (!t) t = requestAnimationFrame(() => { t = 0; medir(); }); };
@@ -55,6 +55,32 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) { video.pause(); ativo = null; } else medir(); });
     medir();
   });
+
+  // Baloes de texto: em telas de mesa cada balao encolhe ate a linha mais larga do texto (a largura do CSS e so o maximo),
+  // para nao sobrar vazio a direita. O text-wrap:balance do CSS refaz as quebras na largura nova. No celular o balao ocupa a largura toda.
+  function encaixarBaloes() {
+    const mesa = matchMedia('(min-width: 761px)').matches;
+    document.querySelectorAll('.cx-caixas .caixa, .cx-estaticas .caixa').forEach((c) => {
+      c.style.width = '';
+      if (!mesa || c.classList.contains('cx-frente-painel')) return;
+      const alvos = c.querySelectorAll('h2, .cx-fecho-t, .cx-lista li, .cx-dor, .cx-custo > span:last-child');
+      if (!alvos.length) return;
+      const cs = getComputedStyle(c);
+      const px = (v) => parseFloat(v) || 0;
+      const esq = c.getBoundingClientRect().left + px(cs.paddingLeft) + px(cs.borderLeftWidth);
+      let max = 0;
+      alvos.forEach((el) => { const r = document.createRange(); r.selectNodeContents(el); for (const q of r.getClientRects()) max = Math.max(max, q.right - esq); });
+      c.querySelectorAll('.cx-sites li').forEach((li) => { // linha do exemplo: nome e segmento lado a lado
+        const f = [...li.children]; max = Math.max(max, f.reduce((t, e) => t + e.getBoundingClientRect().width, 0) + 12 * (f.length - 1));
+      });
+      const w = Math.ceil(max) + px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth) + 2;
+      if (w < c.offsetWidth) c.style.width = w + 'px';
+    });
+  }
+  let tEnc = 0;
+  addEventListener('resize', () => { clearTimeout(tEnc); tEnc = setTimeout(encaixarBaloes, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(encaixarBaloes);
+  encaixarBaloes();
 
   // Cortina: escurece a tela, salta a rolagem sem percorrer a animacao e clareia de novo (pular e voltar)
   const cortina = document.createElement('div');
@@ -80,7 +106,7 @@
       if (fimEstatico) fimEstatico.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
       return;
     }
-    await saltar(document.documentElement.scrollHeight - innerHeight); // fim real da pagina: ali o rodape ja esta ativo (rodada 5)
+    await saltar(document.querySelector('.cena').getBoundingClientRect().bottom + scrollY - innerHeight); // fim da cena: ali o rodape ja esta ativo (rodada 5); a secao Diagnostico vem depois
     let n = 0; // o foco vai para o botao do WhatsApp assim que os contatos deixam de estar inertes
     const t = setInterval(() => {
       const a = document.querySelector('.palco .cx-fim .botao-wa');

@@ -11,7 +11,7 @@
   --cor-pedra:#DDD3C8;       /* texto de apoio sobre escuro (11,9:1 sobre a mesa) */
   --cor-apoio:#B3A99E;       /* legenda sobre escuro (7,6:1) */
   --cor-linha:rgba(221,211,200,.18);
-  --cor-coral:#FF6F59;       /* só na cena e no botão do WhatsApp */
+  --cor-coral:#FF6F59;       /* cena, botões de WhatsApp e DIAGNÓSTICO, e as palavras de custo nos balões */
   --cor-coral-texto:#B53A25;
   --cor-coral-suave:#FFE3DC;
   --cor-aviso:#F6D78B;       /* marcas de rascunho (PENDENTE, CONFIRMAR) sobre a mesa */

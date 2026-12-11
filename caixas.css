@@ -1,4 +1,4 @@
-/* v3: textos em caixas sobre a cena, presos a rolagem (anime.js onScroll, em js/cena.js). Sem coral aqui: coral so na cena e no botao do WhatsApp. */
+/* v3: textos em baloes sobre a cena, presos a rolagem (anime.js onScroll, em js/cena.js). Coral: so o botao do WhatsApp/DIAGNOSTICO e as palavras de custo (pedido do Guilherme, 10/12/2026). */
 
 /* ---------- a caixa ---------- */
 .caixa{color:var(--cor-pedra);background:rgba(22,21,20,.84);-webkit-backdrop-filter:blur(16px) saturate(1.05);backdrop-filter:blur(16px) saturate(1.05);border:1px solid rgba(221,211,200,.2);border-radius:var(--raio-g);padding:clamp(20px,2.2vw,32px);box-shadow:0 18px 50px -12px rgba(0,0,0,.6)}
@@ -6,37 +6,47 @@
 .caixa h3{font-size:clamp(1.375rem,1.1rem + .9vw,1.875rem);line-height:1.15}
 .caixa p{font-size:1.0625rem;line-height:1.55;max-width:none;margin-top:var(--e2);text-wrap:pretty}
 .caixa h2+p,.caixa h3+p{margin-top:var(--e2)}
-.caixa .cx-lead{font-size:1.1875rem;line-height:1.45;margin-top:var(--e2);max-width:none}
 
-.cx-indice{list-style:none;padding:0;margin-top:var(--e3);display:flex;flex-wrap:wrap;gap:8px}
-.cx-indice li{font:600 .9375rem/1 var(--fonte-titulo);color:var(--cor-creme);border:1px solid rgba(221,211,200,.35);border-radius:999px;padding:9px 14px}
 
-.cx-passo{display:flex;gap:6px;margin-top:var(--e3)}
-.cx-passo i{display:block;width:28px;height:4px;border-radius:2px;background:rgba(221,211,200,.28)}
-.cx-passo i.on{background:var(--cor-creme)}
 
-.cx-passo-t{display:flex;align-items:center;gap:12px;margin-top:var(--e3)}
-.caixa h2+.cx-passo-t{margin-top:var(--e3)}
-.cx-passo-t .cx-n{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;background:var(--cor-creme);color:var(--cor-grafite);font:800 1rem/1 var(--fonte-titulo);border-radius:4px}
-.caixa .cx-passo-t+p{margin-top:var(--e2)}
-.caixa>.cx-passo-t:first-child{margin-top:0}
 
-.caixa .cx-fecho-t{margin:0;font:600 clamp(1.25rem,1.05rem + .8vw,1.625rem)/1.35 var(--fonte-titulo);color:var(--cor-creme);text-wrap:balance}
+.caixa .cx-fecho-t{margin:0;font:600 clamp(1.25rem,1.05rem + .8vw,1.625rem)/1.35 var(--fonte-titulo);color:var(--cor-creme);text-wrap:balance;word-spacing:.08em;letter-spacing:0}
+.caixa.cx-pergunta:has(.cx-sites) .cx-fecho-t{text-wrap:pretty}
+/* a palavra Fiank dentro de texto: o logo (letras na cor do texto, pingo do i em coral); simbolo #wordmark, montado em montar_index.py (FK) */
+.fk{white-space:nowrap}
+.fk-logo{display:inline-block;width:2.553em;height:.871em;vertical-align:-.04em;overflow:visible}
 
-.caixa.cx-qs p.cx-lead{margin-top:0}
-.caixa.cx-qs h2+p.cx-lead{margin-top:var(--e2)}
 .cx-quem{display:grid;grid-template-columns:104px 1fr;gap:var(--e3);align-items:start}
 .cx-quem img{display:block;width:104px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--raio-m)}
 .cx-quem p:first-of-type{margin-top:var(--e2)}
 .cx-quem p+p{margin-top:var(--e1)}
 
-.cx-comb ul{list-style:none;padding:0;margin-top:var(--e2);display:grid;gap:10px}
-.cx-comb li{position:relative;padding-left:20px;text-wrap:balance;font-size:1rem;line-height:1.45;color:var(--cor-pedra)}
-.cx-comb li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--cor-creme)}
-.cx-comb .cx-intro{font-size:1rem;margin-top:var(--e2)}
-.cx-comb .cx-dados{margin-top:var(--e3);padding:var(--e2) var(--e3);border-radius:var(--raio-m);background:rgba(251,248,244,.09);border:1px solid rgba(221,211,200,.22)}
-.cx-comb .cx-dados h3{font-size:1.1875rem;line-height:1.2}
-.cx-comb .cx-dados p{font-size:1rem;margin-top:var(--e1);line-height:1.5}
+
+/* ---------- baloes do Diagnostico (10/12/2026) ---------- */
+.cx-lista{list-style:none;padding:0;margin-top:var(--e3);display:grid;gap:12px}
+.cx-lista li{position:relative;padding-left:20px;font-size:1.125rem;line-height:1.4;color:var(--cor-creme);text-wrap:balance;word-spacing:.08em}
+.cx-lista li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--cor-creme)}
+.cx-pares{list-style:none;padding:0;display:grid;gap:14px}
+.cx-par{display:grid;gap:6px;padding-top:14px;border-top:1px solid rgba(221,211,200,.16)}
+.cx-par:first-child{padding-top:0;border-top:0}
+.caixa .cx-dor{margin:0;text-wrap:balance;font-size:1.0625rem;word-spacing:.06em;line-height:1.35;font-weight:600;color:var(--cor-pedra)}
+.caixa .cx-custo{margin:0;display:flex;gap:8px;align-items:flex-start;font:800 1.125rem/1.3 var(--fonte-titulo);color:var(--cor-coral);text-wrap:balance;word-spacing:.08em}
+.cx-seta{flex:none;display:inline-flex;margin-top:.12em}
+.caixa .cx-fecho-t+.cx-botao-diag{margin-top:var(--e3);width:100%;letter-spacing:.06em}
+.cx-caixas .caixa .cx-botao-diag{pointer-events:auto}
+.cx-botao-diag:focus-visible{outline:3px solid var(--cor-creme);outline-offset:4px}
+.cx-sites{list-style:none;padding:0;margin-top:var(--e3);display:grid;gap:10px}
+.cx-sites li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:10px;border-top:1px solid rgba(221,211,200,.16)}
+.cx-site-eu,.cx-site-link{font:700 1.0625rem/1.3 var(--fonte-titulo);color:var(--cor-creme)}
+.cx-site-link{text-decoration:underline;text-decoration-color:rgba(221,211,200,.5);text-underline-offset:.2em;min-height:44px;display:inline-flex;align-items:center;margin-block:-10px}
+.cx-site-link:hover{text-decoration-color:var(--cor-creme)}
+.cx-site-link:focus-visible{outline:3px solid var(--cor-creme);outline-offset:3px;border-radius:4px}
+.cx-site-nota{font-size:.9375rem;color:var(--cor-apoio)}
+.cx-caixas .caixa .cx-site-link{pointer-events:auto}
+/* espaco do exemplo do assistente de WhatsApp (miniatura com video e link de teste): entra quando houver versao neutra */
+.cx-reserva{display:none}
+.cx-exemplo{margin:var(--e3) 0 0;display:grid;gap:var(--e1)}
+.cx-exemplo video,.cx-exemplo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--cor-linha)}
 
 /* ---------- previa do painel (frente Dados e paineis) ---------- */
 .cx-so-desk{display:inline}
@@ -61,14 +71,20 @@
 /* ---------- sobre a cena ---------- */
 .cx-caixas{position:absolute;inset:var(--barra) 0 0 0;display:grid;place-items:center end;padding:var(--e3) clamp(20px,5vw,80px);pointer-events:none;z-index:2}
 .cx-caixas .caixa{grid-area:1/1;width:clamp(330px,29vw,420px);opacity:0}
-.cx-caixas .caixa.cx-quem,.cx-caixas .caixa.cx-comb{width:clamp(350px,31vw,440px)}
-.cx-caixas .caixa.cx-dados-c{width:clamp(330px,27vw,380px)}
-.cx-caixas .caixa.cx-fecho,.cx-caixas .caixa.cx-qs{width:clamp(330px,27vw,380px)}
+.cx-caixas .caixa.cx-quem{width:clamp(350px,31vw,440px)}
+.cx-caixas .caixa.cx-fecho,.cx-caixas .caixa.cx-pergunta,.cx-caixas .caixa.cx-chamada{width:clamp(380px,34vw,580px)}
+/* B3 tem texto longo: mais largo para ficar em 6 linhas ou menos, que e o limite do text-wrap:balance */
+.cx-caixas .caixa.cx-longo{width:clamp(400px,40vw,640px)}
+/* larguras maximas; em telas de mesa o js/site.js (encaixarBaloes) estreita cada balao de texto ate a linha mais larga, sem vazio a direita */
+.cx-caixas .caixa.cx-ja{width:clamp(380px,42vw,620px)}
+.cx-caixas .caixa.cx-custos{width:clamp(380px,34vw,580px)}
 .cx-caixas .caixa.cx-frente-painel{width:clamp(340px,27vw,400px);padding:clamp(16px,1.6vw,22px) clamp(18px,1.8vw,24px)}
-.cx-frente-painel .cx-passo{margin-top:var(--e2)}
 
 /* ---------- area final: logo e contatos ---------- */
-.palco .cx-fim{position:absolute;left:0;right:0;bottom:0;z-index:3;opacity:0;display:grid;justify-items:center;gap:var(--e2);padding:88px clamp(20px,5vw,48px) max(24px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(14,13,12,0) 0,rgba(14,13,12,.82) 42%,rgba(14,13,12,.92) 100%)}
+/* --pt = folga no topo do rodape; o degrade so comeca perto da chamada, entao nao escurece o logo nem a tagline (que ficam acima, ver --fim-h em js/cena.js) */
+.palco .cx-fim{--pt:88px;position:absolute;left:0;right:0;bottom:0;z-index:3;opacity:0;display:grid;justify-items:center;gap:var(--e2);padding:var(--pt) clamp(20px,5vw,48px) max(24px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(14,13,12,0) 0,rgba(14,13,12,0) calc(var(--pt) - 24px),rgba(14,13,12,.82) calc(var(--pt) + 110px),rgba(14,13,12,.92) 100%)}
+/* janelas baixas: rodape mais compacto para sobrar altura ao logo */
+@media (max-height:760px) and (min-width:761px){.palco .cx-fim{--pt:44px;gap:6px}.palco .cx-fim .cx-fim-chamada{font-size:1.0625rem;line-height:1.35;margin-bottom:12px}.cx-canais a,.cx-legal a{min-height:34px}.cx-legal{margin-top:0}.cx-legal>span{min-height:24px}.cx-fim-grade .botao-wa.grande{min-height:48px}.cx-fim-rodape{display:none}}
 .cx-fim-chamada{word-spacing:.08em;letter-spacing:0;font:600 1.1875rem/1.4 var(--fonte-titulo);color:var(--cor-creme);text-align:center;max-width:44ch;margin:0}
 .cx-fim-grade{display:flex;flex-direction:column;align-items:center;gap:var(--e1)}
 .cx-canais{display:grid;justify-items:center;gap:0;margin:0}
@@ -85,7 +101,7 @@
 
 @media (max-width:760px){
   .cx-caixas{place-items:end center;padding:0 12px max(20px,env(safe-area-inset-bottom))}
-  .cx-caixas .caixa,.cx-caixas .caixa.cx-quem,.cx-caixas .caixa.cx-comb,.cx-caixas .caixa.cx-dados-c,.cx-caixas .caixa.cx-frente-painel{width:clamp(330px,27vw,380px)}
+  .cx-caixas .caixa,.cx-caixas .caixa.cx-quem,.cx-caixas .caixa.cx-frente-painel{width:clamp(330px,27vw,380px)}
   .cx-caixas .caixa.cx-frente-painel{padding:14px 16px}
   .cx-frente-painel p{font-size:.9375rem;line-height:1.4;margin-top:6px}
   .cx-painel{margin-top:10px}
@@ -93,35 +109,23 @@
   .cx-painel-botoes{grid-template-columns:1fr 1fr;margin-top:10px}
   .cx-painel-botoes a{min-height:44px;padding:0 8px;font-size:.9375rem}
   .cx-so-desk{display:none}
-  .cx-frente-painel .cx-passo{display:none}
-.cx-caixas .caixa.cx-fecho{width:100%}
+  .cx-caixas .caixa.cx-fecho,.cx-caixas .caixa.cx-pergunta:not(.cx-frente-painel),.cx-caixas .caixa.cx-chamada,.cx-caixas .caixa.cx-ja,.cx-caixas .caixa.cx-custos{width:100%}
+  .caixa .cx-fecho-t{font-size:1.125rem}
   .caixa{padding:18px 20px;border-radius:var(--raio-m)}
   .caixa h2{font-size:1.625rem}
   .caixa h3{font-size:1.3125rem}
   .caixa p{font-size:1rem;line-height:1.5;margin-top:var(--e1)}
-  .caixa .cx-lead{font-size:1.0625rem;margin-top:var(--e1)}
-  .cx-indice{margin-top:var(--e2);gap:6px}
-  .cx-indice li{padding:8px 12px;font-size:.9375rem}
-  .cx-passo{margin-top:var(--e2)}
-  .cx-passo-t{margin-top:var(--e2)}
   .cx-quem{grid-template-columns:76px 1fr;gap:var(--e2)}
   .cx-quem img{width:76px}
-  .cx-comb ul{gap:6px;margin-top:var(--e1)}
-  .cx-comb li{font-size:.9375rem;line-height:1.4}
-  .cx-comb .cx-dados{margin-top:var(--e2);padding:12px 16px}
-  .cx-comb .cx-dados h3{font-size:1.0625rem}
-  .cx-comb .cx-dados p{font-size:.9375rem;line-height:1.4}
-  .palco .cx-fim{gap:var(--e1);padding-top:96px;background:linear-gradient(180deg,rgba(14,13,12,0) 0,rgba(14,13,12,.85) 72px,rgba(14,13,12,.94) 100%)}
-  .cx-fim-chamada{font-size:1rem}
+  .palco .cx-fim{--pt:96px;gap:var(--e1);background:linear-gradient(180deg,rgba(14,13,12,0) 0,rgba(14,13,12,0) calc(var(--pt) - 24px),rgba(14,13,12,.85) calc(var(--pt) + 60px),rgba(14,13,12,.94) 100%)}
+  .palco .cx-fim .cx-fim-chamada{font-size:1rem;margin-bottom:8px}
   .cx-fim-grade{width:100%;gap:var(--e1)}
   .cx-fim-grade .botao-wa.grande{width:100%;max-width:380px}
   .cx-linha{gap:4px}
   .cx-canais a,.cx-legal a,.cx-sep,.cx-legal{font-size:.8125rem}
   .cx-canais a{padding:0 4px;gap:5px}
   .cx-caixas .caixa.topo{align-self:start;margin-top:var(--e1)}
-  .cx-mais{display:none}
   .cx-caixas .caixa{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(22,21,20,.9)} /* sem blur no celular: o canvas redesenha a cada rolagem */
-  .cx-dados-c h2{font-size:1.4375rem}
 }
 
 /* ---------- reserva: movimento reduzido ou sem WebGL, caixas depois de cada imagem ---------- */
@@ -130,3 +134,4 @@
 .cx-fim-estatico{position:static;display:grid;justify-items:center;gap:var(--e3);padding:var(--e6) clamp(20px,5vw,48px) var(--e6);background:var(--cor-mesa)}
 .estatico li{background:var(--cor-mesa)}
 @media (prefers-reduced-motion:reduce){.cx-estaticas .caixa{transition:none}}
+.fk-nb{white-space:nowrap}

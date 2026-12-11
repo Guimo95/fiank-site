@@ -1,6 +1,6 @@
 :root{
   --fundo:var(--cor-mesa);--grafite:var(--cor-grafite);--creme:var(--cor-creme);--pedra:var(--cor-pedra);--coral:var(--cor-coral);
-  --secao:1199vh;       /* rolagem que dirige a linha do tempo (gatilho); caixas de texto presas a ela */
+  --secao:1239vh;       /* rolagem que dirige a linha do tempo (gatilho); caixas de texto presas a ela */
   --pausa:70vh;        /* rolagem extra com o fim parado: logo e contatos */
 }
 *{box-sizing:border-box;margin:0}
@@ -13,10 +13,16 @@ body{font-family:var(--fonte-texto);background:var(--fundo);font-variant-ligatur
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--fundo)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vinheta{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,13,12,.5) 0,rgba(14,13,12,0) 30%),radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(14,13,12,.55) 100%)}
-.marca{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:clamp(150px,27vh,300px);pointer-events:none}
-.logo{width:min(560px,74vw);height:auto;display:block;overflow:visible}
+/* o logo e a tagline ficam centrados na area acima dos contatos (--fim-h = altura do rodape de contatos, medida em js/cena.js), para os contatos nunca cobrirem a tagline */
+.marca{position:absolute;inset:0 0 var(--fim-h,0px) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:var(--barra);pointer-events:none}
+.logo{width:min(560px,74vw,46vh);height:auto;display:block;overflow:visible}
 .letra{opacity:0}
 #ponto{opacity:0}
+#ponto-ref{opacity:0;pointer-events:none}
+/* fechamento: "Fi-ânk" (centrado, 24,092 unidades mais largo) vira "Fiank". Estado de partida em CSS, igual ao primeiro quadro da animacao (js/cena.js, MEIO_FIANK) */
+.g-fi{transform:translateX(-12.046px)}
+.g-ank{transform:translateX(12.046px)}
+.hifen,.acento{opacity:0}
 .sub{font-family:var(--fonte-titulo);margin-top:clamp(14px,2.4vw,26px);font-weight:600;font-size:clamp(16px,2vw,26px);letter-spacing:.04em;color:var(--pedra);opacity:0}
 .rolagem{font-family:var(--fonte-titulo);position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--pedra);font-weight:600;font-size:14px;letter-spacing:.02em;text-shadow:0 1px 10px rgba(10,9,9,.9);transition:opacity .35s}
 .rolagem i{display:block;position:relative;width:2px;height:34px;border-radius:2px;background:rgba(221,211,200,.28);overflow:hidden}
@@ -34,7 +40,7 @@ body{font-family:var(--fonte-texto);background:var(--fundo);font-variant-ligatur
 .congelado .cena{height:100vh;height:100svh}
 .congelado .gatilho,.congelado .ancora{display:none}
 .congelado .rolagem{display:none}
-@media (max-width:700px){.rolagem{bottom:max(18px,env(safe-area-inset-bottom))}.marca{padding-bottom:62vh}.logo{width:min(560px,70vw)}}
+@media (max-width:700px){.rolagem{bottom:max(18px,env(safe-area-inset-bottom))}.logo{width:min(560px,70vw,46vh)}}
 @media (max-width:700px){.estatico img{aspect-ratio:585/1266;object-fit:cover}}
 
 html::-webkit-scrollbar{width:10px}html::-webkit-scrollbar-track{background:var(--fundo)}html::-webkit-scrollbar-thumb{background:#4a4541;border-radius:6px;border:2px solid var(--fundo)}

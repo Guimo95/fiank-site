@@ -288,7 +288,11 @@ const ESCALA_CONJUNTO = 1 / 0.057888;
 
 export async function carregarGeometriasGLB(url, opcoes = {}) {
   const loader = new THREE.GLTFLoader().setMeshoptDecoder(THREE.MeshoptDecoder);
-  const gltf = await loader.loadAsync(url);
+  // a previa no claude.ai nao serve .glb: la o mesmo arquivo vai em base64 num .txt ao lado
+  const gltf = await loader.loadAsync(url).catch(async () => {
+    const b64 = (await (await fetch(url.replace(/\.glb$/, '_glb.txt'))).text()).trim();
+    return loader.parseAsync(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer, '');
+  });
   gltf.scene.updateMatrixWorld(true);
   const achar = (nome) => {
     let alvo = null;
