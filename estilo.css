@@ -10,7 +10,7 @@ body{font-family:var(--fonte-texto);background:var(--fundo);font-variant-ligatur
 .cena{height:calc(var(--secao) + var(--pausa));position:relative}
 .gatilho{position:absolute;left:0;right:0;top:0;height:var(--secao);pointer-events:none;visibility:hidden}
 .ancora{position:absolute;left:0;top:calc(var(--secao) - 100vh);width:1px;height:1px}
-.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--fundo)}
+.palco{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:var(--fundo)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vinheta{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,13,12,.5) 0,rgba(14,13,12,0) 30%),radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(14,13,12,.55) 100%)}
 /* o logo e a tagline ficam centrados na area acima dos contatos (--fim-h = altura do rodape de contatos, medida em js/cena.js), para os contatos nunca cobrirem a tagline */
@@ -37,7 +37,7 @@ body{font-family:var(--fonte-texto);background:var(--fundo);font-variant-ligatur
 .sem-cena .cena{display:none}
 .sem-cena .estatico{display:block}
 /* modo captura: ?p=0.5 congela a cena num ponto, sem rolagem */
-.congelado .cena{height:100vh;height:100svh}
+.congelado .cena{height:100vh;height:100svh;height:100dvh}
 .congelado .gatilho,.congelado .ancora{display:none}
 .congelado .rolagem{display:none}
 @media (max-width:700px){.rolagem{bottom:max(18px,env(safe-area-inset-bottom))}.logo{width:min(560px,70vw,46vh)}}
