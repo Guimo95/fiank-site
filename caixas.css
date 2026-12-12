@@ -69,12 +69,12 @@
 @media (prefers-reduced-motion:reduce){.cx-painel-tela,.cx-painel-botoes a{transition:none}.cx-painel-tela:hover,.cx-painel-ver:hover,.botao-wa.contorno:hover{transform:none}}
 
 /* ---------- sobre a cena ---------- */
-.cx-caixas{position:absolute;inset:var(--barra) 0 0 0;display:grid;place-items:start start;padding:max(var(--e3),calc(15vh - var(--barra))) clamp(20px,5vw,80px) var(--e3) 32px;pointer-events:none;z-index:2}
+.cx-caixas{position:absolute;inset:var(--barra) 0 0 0;display:grid;place-items:start start;padding:max(var(--e3),calc(12.5vh - var(--barra))) clamp(20px,5vw,80px) var(--e3) 32px;pointer-events:none;z-index:2}
 .cx-caixas .caixa{grid-area:1/1;width:clamp(330px,29vw,420px);opacity:0}
 .cx-caixas .caixa.cx-quem{width:clamp(350px,31vw,440px)}
 .cx-caixas .caixa.cx-fecho,.cx-caixas .caixa.cx-pergunta,.cx-caixas .caixa.cx-chamada{width:clamp(380px,34vw,580px)}
-/* janela baixa: o balao do painel (o mais alto) nao cabe comecando em 15vh; sobe para logo abaixo da barra */
-@media (max-height:670px) and (min-width:761px){.cx-caixas{padding-top:var(--e1)}}
+/* janela baixa: o balao do painel (o mais alto) nao cabe comecando em 12.5vh; sobe para logo abaixo da barra */
+@media (max-height:640px) and (min-width:761px){.cx-caixas{padding-top:var(--e1)}}
 /* B3 tem texto longo: mais largo para ficar em 6 linhas ou menos, que e o limite do text-wrap:balance */
 .cx-caixas .caixa.cx-longo{width:clamp(400px,40vw,640px)}
 /* larguras maximas; em telas de mesa o js/site.js (encaixarBaloes) estreita cada balao de texto ate a linha mais larga, sem vazio a direita */
