@@ -69,7 +69,7 @@
 @media (prefers-reduced-motion:reduce){.cx-painel-tela,.cx-painel-botoes a{transition:none}.cx-painel-tela:hover,.cx-painel-ver:hover,.botao-wa.contorno:hover{transform:none}}
 
 /* ---------- sobre a cena ---------- */
-.cx-caixas{position:absolute;inset:var(--barra) 0 0 0;display:grid;place-items:center end;padding:var(--e3) clamp(20px,5vw,80px);pointer-events:none;z-index:2}
+.cx-caixas{position:absolute;inset:var(--barra) 0 0 0;display:grid;place-items:center start;padding:var(--e3) clamp(20px,5vw,80px) var(--e3) 32px;pointer-events:none;z-index:2}
 .cx-caixas .caixa{grid-area:1/1;width:clamp(330px,29vw,420px);opacity:0}
 .cx-caixas .caixa.cx-quem{width:clamp(350px,31vw,440px)}
 .cx-caixas .caixa.cx-fecho,.cx-caixas .caixa.cx-pergunta,.cx-caixas .caixa.cx-chamada{width:clamp(380px,34vw,580px)}

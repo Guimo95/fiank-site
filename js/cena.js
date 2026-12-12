@@ -49,7 +49,6 @@ export function casa(nome) {
 }
 
 const D = new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2); // direcao h8 -> a1
-const PERP = new THREE.Vector3(Math.SQRT1_2, 0, Math.SQRT1_2);
 
 // ---------- texturas procedurais (sem arquivo) ----------
 // granulo da pedra: ruido de valor em 3 oitavas, usado como bump e como variacao de aspereza
@@ -412,11 +411,10 @@ export async function criarCena({ canvas, palco, secao, ponto, congelar = null, 
     const dir = ndc.sub(cam.position).normalize();
     const t = (yPingo - cam.position.y) / dir.y;
     const P0 = cam.position.clone().addScaledVector(dir, t);
-    // desloca a camera de lado para que o ponto caia exatamente sobre a diagonal a1-h8
-    const s = -P0.dot(PERP);
-    fin.alvo.copy(origem).addScaledVector(PERP, s);
-    fin.pos.copy(pos0).addScaledVector(PERP, s);
-    fin.pingoFim.copy(P0).addScaledVector(PERP, s);
+    // tabuleiro centralizado na tela (pedido do Guilherme, 11/12): a camera nao desloca de lado; o pingo sai um pouco da diagonal a1-h8 ate o i
+    fin.alvo.copy(origem);
+    fin.pos.copy(pos0);
+    fin.pingoFim.copy(P0);
     fin.pingoFim.y = yPingo;
     const distancia = alt - yPingo;
     const mundoPorPx = (2 * distancia * Math.tan((fov * Math.PI) / 360)) / H;
@@ -452,7 +450,7 @@ export async function criarCena({ canvas, palco, secao, ponto, congelar = null, 
       { t: R(0.82), p: [3.6, 5.4, -3.6], l: [0.6, -0.9, -0.6], f: 56, hold: true }, // celular: mira mais perto do bispo para ele ficar no quadro
     ] : [
       { t: RG(0.63), p: [2.62, 2.1, -2.62], l: [-1.9, -0.3, 1.9], f: 66 },
-      { t: RG(0.665), p: [3.5, 3.0, -3.5], l: [-0.6, -0.9, 0.6], f: 62 }, // saiu da cabeca: o bispo em g7 fica no quadro (centro, fora da caixa da direita) enquanto "Quem faz" esta na tela
+      { t: RG(0.665), p: [3.5, 3.0, -3.5], l: [-0.6, -0.9, 0.6], f: 62 }, // saiu da cabeca: o bispo em g7 fica no quadro (centro, fora da caixa, que desde 11/12 fica a esquerda) enquanto "Quem faz" esta na tela
       { t: R(0.82), p: [4.2, 4.4, -4.2], l: [-0.6, -1.0, 0.6], f: 60, hold: true },
     ];
     kfs = [...A, ...B, ...P,
