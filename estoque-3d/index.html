@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estoque 3D · Fiank</title>
+  <meta name="description" content="Painel 3D de estoque de seis centros de distribuição do Alto Tietê. Dados fictícios.">
+  <!-- Fontes e three.js servidos pelo próprio site: a política de privacidade diz que nada vem de terceiros. -->
+  <style>
+    @font-face{font-family:"Plus Jakarta Sans";src:url(../fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+    @font-face{font-family:"Inter";src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  </style>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header class="topo">
+      <div class="marca">
+        <span class="logo" aria-label="Fiank">F<span class="i" aria-hidden="true">ı</span>ank</span>
+        <div>
+          <h1>Estoque dos centros de distribuição</h1>
+          <p>Alto Tietê · 6 CDs · 4.800 posições</p>
+        </div>
+      </div>
+      <label class="busca">
+        <span class="so-leitor">Buscar por endereço, SKU, produto ou motivo</span>
+        <input id="busca" type="search" placeholder="Buscar endereço, SKU, produto ou motivo" autocomplete="off">
+      </label>
+      <button type="button" id="b-filtros" class="b-filtros" aria-expanded="false" aria-controls="filtros">Filtros</button>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Indicadores" aria-live="polite"></section>
+
+    <section class="filtros" id="filtros" aria-label="Filtros">
+      <div class="grupo"><span class="rot">CD</span><div class="chips" id="chips-cd"></div></div>
+      <div class="grupo"><span class="rot">Status</span><div class="chips" id="chips-status"></div></div>
+      <div class="grupo"><span class="rot">Zona</span><div class="chips" id="chips-zona"></div>
+        <button type="button" id="limpar" class="limpar">Limpar filtros</button></div>
+    </section>
+
+    <main class="palco">
+      <div id="cena"></div>
+      <div id="rotulos"></div>
+      <div class="controles" role="group" aria-label="Controles da vista 3D">
+        <button type="button" id="b-geral" class="primario">Visão geral</button>
+        <button type="button" id="b-mais" aria-label="Aproximar">+</button>
+        <button type="button" id="b-menos" aria-label="Afastar">−</button>
+        <button type="button" id="b-girar" aria-pressed="false">Girar</button>
+      </div>
+      <div class="legenda" id="legenda" aria-label="Legenda de status"></div>
+      <div id="tip" role="tooltip" hidden></div>
+    </main>
+
+    <footer class="rodape">Dados fictícios · Fiank. Estratégia com tecnologia.</footer>
+  </div>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>
